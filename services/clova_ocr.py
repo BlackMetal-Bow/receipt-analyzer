@@ -2,14 +2,23 @@
 import requests
 import uuid
 import time
+import os
+from dotenv import load_dotenv
 
-# 여기에 네이버 콘솔에서 발급받은 값 입력
-CLOVA_API_URL = "https://your-clova-endpoint/v1/ocr"
-SECRET_KEY = "YOUR_SECRET_KEY"
+# .env 파일 로드
+load_dotenv()
+
+# 환경변수에서 API URL, SECRET KEY 가져오기
+CLOVA_API_URL = os.getenv("CLOVA_API_URL")
+SECRET_KEY = os.getenv("CLOVA_SECRET_KEY")
 
 
 def call_clova_ocr(image_bytes: bytes):
     """클로바 OCR API 호출"""
+
+    if not CLOVA_API_URL or not SECRET_KEY:
+        raise ValueError("환경변수(CLOVA_API_URL, CLOVA_SECRET_KEY)가 설정되지 않았습니다.")
+
     request_json = {
         'version': 'V2',
         'requestId': str(uuid.uuid4()),
